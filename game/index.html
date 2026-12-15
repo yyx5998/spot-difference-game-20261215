@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pondlight Pairs — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <header id="hud">
+    <div class="brand">
+      <h1>Pondlight Pairs</h1>
+      <p class="tagline">Two pictures, almost twins. Find every difference.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="stat-label">Scene</span><span id="stat-scene" class="stat-value">1 / 4</span></div>
+      <div class="stat big"><span class="stat-label">Differences left</span><span id="stat-left" class="stat-value">7</span></div>
+      <div class="stat"><span class="stat-label">Time</span><span id="stat-time" class="stat-value">0:00</span></div>
+      <div class="stat"><span class="stat-label">Score</span><span id="stat-score" class="stat-value">0</span></div>
+      <div class="stat"><span class="stat-label">Mistakes</span><span id="stat-mistakes" class="stat-value hearts">♥♥♥</span></div>
+    </div>
+  </header>
+
+  <section id="scene-bar">
+    <h2 id="scene-name">Harbour at Dawn</h2>
+    <p id="scene-note">Click a difference on either picture.</p>
+    <div class="tools">
+      <button id="btn-hint" type="button">Hint <kbd>H</kbd></button>
+      <button id="btn-magnifier" type="button" aria-pressed="false">Magnifier <kbd>M</kbd></button>
+      <button id="btn-restart" type="button">Restart scene <kbd>R</kbd></button>
+      <button id="btn-sound" type="button" aria-pressed="true">Sound on</button>
+    </div>
+  </section>
+
+  <section id="boards">
+    <figure class="board">
+      <canvas id="board-left" width="560" height="420"></canvas>
+      <figcaption>Original</figcaption>
+    </figure>
+    <div id="divider" aria-hidden="true"><span>≠</span></div>
+    <figure class="board">
+      <canvas id="board-right" width="560" height="420"></canvas>
+      <figcaption>Almost the same…</figcaption>
+    </figure>
+  </section>
+
+  <footer id="progress-row">
+    <div id="pips" aria-label="Differences found"></div>
+    <p id="message" role="status">Seven differences are hiding in this scene.</p>
+  </footer>
+
+  <div id="overlay" hidden>
+    <div class="card">
+      <h2 id="overlay-title">Scene complete</h2>
+      <p id="overlay-body"></p>
+      <button id="btn-next" type="button">Next scene</button>
+    </div>
+  </div>
+</main>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
