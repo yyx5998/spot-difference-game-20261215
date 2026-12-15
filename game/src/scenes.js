@@ -10,7 +10,7 @@ import {
 
 function harbourAtDawn(ctx, alt) {
   skyGradient(ctx, [[0, '#f7c98b'], [0.45, '#f9e3bb'], [0.62, '#bfe0da'], [1, '#7fb8ad']]);
-  sun(ctx, alt.has('sun') ? 452 : 478, 86, 30, '#ffd98a', 'rgba(255,205,120,0.55)');
+  sun(ctx, alt.has('sun') ? 446 : 478, 86, 30, alt.has('sun') ? '#ff9e45' : '#ffd98a', alt.has('sun') ? 'rgba(255,150,70,0.6)' : 'rgba(255,205,120,0.55)');
   cloud(ctx, 52, 58, 1, 'rgba(255,246,230,0.92)');
   cloud(ctx, 238, 40, 0.75, 'rgba(255,246,230,0.85)');
   if (!alt.has('cloud')) cloud(ctx, 372, 118, 0.6, 'rgba(255,246,230,0.8)');
@@ -293,7 +293,7 @@ function snowyVillage(ctx, alt) {
 
   house(ctx, 330, 322, '#d8e4ee', alt.has('roof') ? '#2e7d8c' : '#5d7d8c', 0.88);
   windowLit(ctx, 330, 290, '#ffd98a', 0.9);
-  triangle(ctx, 278, 274, 382, 274, 330, 236, '#ffffff');
+  if (!alt.has('roof')) triangle(ctx, 278, 274, 382, 274, 330, 236, '#ffffff');
 
   house(ctx, 478, 336, '#f6e3d4', '#7d6fc4', 0.78);
   windowLit(ctx, 478, 308, '#ffd98a', 0.8);
@@ -359,10 +359,10 @@ export const SCENES = [
     note: 'Gulls, sails and one very patient cat.',
     draw: harbourAtDawn,
     diffs: [
-      { id: 'sun', x: 465, y: 86, r: 44, label: 'the sun drifted' },
+      { id: 'sun', x: 465, y: 86, r: 44, label: 'the sun turned orange' },
       { id: 'cloud', x: 398, y: 118, r: 40, label: 'a cloud vanished' },
       { id: 'gull', x: 322, y: 84, r: 30, label: 'a gull flew off' },
-      { id: 'stripe', x: 96, y: 193, r: 30, label: 'a lighthouse stripe changed colour' },
+      { id: 'stripe', x: 96, y: 223, r: 30, label: 'a lighthouse stripe changed colour' },
       { id: 'flag', x: 110, y: 62, r: 32, label: 'the flag changed colour' },
       { id: 'sail', x: 282, y: 296, r: 42, label: 'a sail turned orange' },
       { id: 'cat', x: 330, y: 378, r: 34, label: 'the cat slipped away' },
@@ -376,9 +376,9 @@ export const SCENES = [
       { id: 'cloud', x: 478, y: 92, r: 38, label: 'a cloud vanished' },
       { id: 'apple', x: 118, y: 122, r: 26, label: 'an apple was picked' },
       { id: 'apple-colour', x: 88, y: 196, r: 26, label: 'an apple turned gold' },
-      { id: 'cloth', x: 391, y: 312, r: 46, label: 'the tablecloth turned pink' },
-      { id: 'teapot', x: 356, y: 290, r: 40, label: 'the teapot changed colour' },
-      { id: 'cake', x: 405, y: 298, r: 34, label: 'the cake was eaten' },
+      { id: 'cloth', x: 391, y: 312, r: 30, label: 'the tablecloth turned pink' },
+      { id: 'teapot', x: 356, y: 290, r: 32, label: 'the teapot changed colour' },
+      { id: 'cake', x: 405, y: 298, r: 26, label: 'the cake was eaten' },
       { id: 'butterfly', x: 239, y: 152, r: 34, label: 'the butterfly fluttered off' },
     ],
   },
@@ -403,7 +403,7 @@ export const SCENES = [
     diffs: [
       { id: 'smoke', x: 166, y: 178, r: 40, label: 'the chimney smoke stopped' },
       { id: 'window', x: 146, y: 296, r: 28, label: 'a window went dark' },
-      { id: 'roof', x: 330, y: 252, r: 44, label: 'a roof changed colour' },
+      { id: 'roof', x: 330, y: 252, r: 44, label: 'the snow slid off a roof' },
       { id: 'pine', x: 44, y: 306, r: 42, label: 'a pine tree vanished' },
       { id: 'hat', x: 196, y: 300, r: 30, label: 'the snowman changed hats' },
       { id: 'scarf', x: 196, y: 344, r: 32, label: 'the scarf blew away' },

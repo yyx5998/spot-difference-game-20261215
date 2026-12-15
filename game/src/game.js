@@ -261,7 +261,7 @@ function handleClick(canvas, altered) {
     const rect = canvas.getBoundingClientRect();
     const x = ((event.clientX - rect.left) / rect.width) * WIDTH;
     const y = ((event.clientY - rect.top) / rect.height) * HEIGHT;
-    const hit = remaining().find((d) => Math.hypot(d.x - x, d.y - y) <= d.r);
+    const hit = remaining().filter((d) => Math.hypot(d.x - x, d.y - y) <= d.r).sort((a, b) => Math.hypot(a.x - x, a.y - y) - Math.hypot(b.x - x, b.y - y))[0];
     if (hit) {
       state.found.add(hit.id);
       state.combo += 1;
